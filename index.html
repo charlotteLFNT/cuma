@@ -300,6 +300,7 @@
     .icon-badge.indigo { background: #eef2ff; color: #4338ca; }
     .icon-badge.blue { background: #eff6ff; color: #1d4ed8; }
     .icon-badge.teal { background: #ccfbf1; color: #0f766e; }
+    .icon-badge.rose { background: #ffe4e6; color: #be123c; }
 
     .action-text {
       display: flex;
@@ -328,7 +329,7 @@
       font-weight: 700;
     }
 
-    /* PASTILLE ÉTAT DU PARC EN DIRECT */
+    /* PASTILLE ÉTAT DU PARC & BADGE TÂCHES EN DIRECT */
     .live-pill {
       font-size: 11px;
       font-weight: 700;
@@ -339,6 +340,7 @@
     .live-pill.ok { background: #dcfce7; color: #15803d; }
     .live-pill.busy { background: #fee2e2; color: #b91c1c; }
     .live-pill.loading { background: #f1f5f9; color: #64748b; }
+    .live-pill.warn { background: #ffe4e6; color: #be123c; }
 
     /* SECTION ADMINISTRATION */
     .gestion-divider {
@@ -414,7 +416,7 @@
     }
     .btn-gestion-engin:active { background: #f1f5f9; }
 
-    /* VUES DÉDIÉES (FORMULAIRE, RELEVÉ FACTURATION, ACCÈS MATÉRIEL, CARNET ENTRETIEN) */
+    /* VUES DÉDIÉES (FORMULAIRE, RELEVÉ FACTURATION, ACCÈS MATÉRIEL, CARNET ENTRETIEN, MES TÂCHES) */
     .form-card {
       display: none;
       background: white;
@@ -453,6 +455,7 @@
     .subview-accent.blue { background: #1d4ed8; }
     .subview-accent.indigo { background: #4338ca; }
     .subview-accent.teal { background: #0f766e; }
+    .subview-accent.rose { background: #be123c; }
     .subview-header h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--text-main); }
     .subview-header p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
     .btn-back {
@@ -496,6 +499,107 @@
     .greeting-err { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
     .greeting-wait { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
 
+    /* STYLES TO-DO LIST PRIVÉE CHARLOTTE */
+    .todo-add-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #be123c;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+    }
+    .todo-item.alerte { border-left-color: #d97706; background: #fffbeb; }
+    .todo-item.recurrent { border-left-color: #0f766e; }
+    .todo-item.done {
+      border-left-color: #94a3b8;
+      background: #f8fafc;
+      opacity: 0.85;
+    }
+    .todo-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .todo-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .todo-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .todo-item.done .todo-title {
+      text-decoration: line-through;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .todo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .todo-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .todo-tag.manuel { background: #f1f5f9; color: #475569; }
+    .todo-tag.recurrent { background: #ccfbf1; color: #0f766e; }
+    .todo-tag.alerte { background: #fef3c7; color: #b45309; }
+    .btn-todo-del {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .btn-todo-del:hover { color: #ef4444; background: #fee2e2; }
+    .btn-toggle-done {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-toggle-done:active { background: #e2e8f0; }
+
     .cost-box {
       display: none;
       background: #eff6ff;
@@ -532,6 +636,10 @@
     .btn-submit.blue-btn {
       background: #1d4ed8;
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    }
+    .btn-submit.rose-btn {
+      background: #be123c;
+      box-shadow: 0 4px 12px rgba(190, 18, 60, 0.22);
     }
     .btn-submit:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
@@ -840,6 +948,23 @@
           <div id="gestion-access-section" class="gestion-divider" style="display: none;">
             <div class="section-label">Administration</div>
             <div class="menu-group">
+              <!-- 0. Mes tâches & rappels (Charlotte uniquement : code 2412) -->
+              <button id="btn-admin-taches" class="btn-action btn-gestion" onclick="ouvrirVueTachesAdmin()" style="display: none;">
+                <div class="action-left">
+                  <div class="icon-badge rose">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </div>
+                  <div class="action-text">
+                    <span class="action-title">Mes tâches & rappels</span>
+                    <span class="action-sub">Suivi privé, alertes et récurrences</span>
+                  </div>
+                </div>
+                <div class="action-right">
+                  <span class="live-pill ok" id="taches-live-badge" style="display: none;">0 à faire</span>
+                  <span class="chevron">›</span>
+                </div>
+              </button>
+
               <!-- 1. Relevé de facturation (Charlotte & Jean-Paul uniquement) -->
               <button id="btn-admin-factu" class="btn-action btn-gestion" onclick="ouvrirVueFacturation()" style="display: none;">
                 <div class="action-left">
@@ -893,6 +1018,79 @@
       </div>
     </div>
 
+    <!-- VUE DÉDIÉE MES TÂCHES & RAPPELS (CHARLOTTE UNIQUEMENT : 2412) -->
+    <div class="form-card" id="taches-view">
+      <img src="banniere-cuma.jpg" alt="CUMA les 6 Terroirs" class="subview-banner-img">
+      <div class="subview-header">
+        <div class="subview-header-left">
+          <div class="subview-accent rose"></div>
+          <div>
+            <h2>Mes tâches & rappels</h2>
+            <p>Espace privé administratrice</p>
+          </div>
+        </div>
+        <button class="btn-back" onclick="retourAccueil()">← Retour</button>
+      </div>
+
+      <div class="form-body">
+        <!-- Formulaire d'ajout rapide -->
+        <div class="todo-add-box">
+          <div class="field-group">
+            <label for="input-nouvelle-tache">Nouvelle tâche à ne pas oublier</label>
+            <input type="text" id="input-nouvelle-tache" placeholder="Ex : Commander filtres tracteur, Déclaration TVA...">
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <div class="field-group" style="flex: 1;">
+              <label for="select-tache-recurrence">Répétition</label>
+              <select id="select-tache-recurrence" onchange="adapterChampsNouvelleTache()">
+                <option value="">Ponctuelle (1 fois)</option>
+                <option value="MENSUEL">Tous les mois</option>
+                <option value="TRIMESTRIEL">Tous les 3 mois</option>
+                <option value="SEMESTRIEL">Tous les 6 mois</option>
+                <option value="ANNUEL">Tous les ans</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="group-tache-echeance" style="flex: 1; display: none;">
+              <label for="input-tache-echeance">Prochaine échéance</label>
+              <input type="date" id="input-tache-echeance">
+            </div>
+          </div>
+
+          <div class="field-group" id="group-tache-delai" style="display: none;">
+            <label for="select-tache-delai">Afficher dans ma liste</label>
+            <select id="select-tache-delai">
+              <option value="0">Le jour même de l'échéance</option>
+              <option value="3">3 jours avant l'échéance</option>
+              <option value="7" selected>7 jours avant l'échéance</option>
+              <option value="14">14 jours avant l'échéance</option>
+              <option value="30">30 jours avant l'échéance</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-submit rose-btn" id="btn-ajouter-tache" onclick="ajouterNouvelleTacheAdmin()" style="padding: 12px; font-size: 14px;">
+            + Ajouter à ma liste
+          </button>
+        </div>
+
+        <!-- Liste des tâches actives ("À faire") -->
+        <div>
+          <div class="section-label" id="label-taches-a-faire">À faire</div>
+          <div id="liste-taches-a-faire" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+
+        <!-- Bouton accordéon pour afficher les tâches terminées -->
+        <div style="margin-top: 4px;">
+          <button type="button" class="btn-toggle-done" id="btn-toggle-taches-faites" onclick="basculerAffichageTachesFaites()">
+            <span id="txt-toggle-taches-faites">Voir les tâches terminées (0)</span>
+            <span id="chevron-taches-faites">▼</span>
+          </button>
+          <div id="liste-taches-faites" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px;"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- VUE DÉDIÉE ACCÈS MATÉRIEL SANS QR CODE (CHARLOTTE & JEAN-PAUL) -->
     <div class="form-card" id="gestion-view">
       <img src="banniere-cuma.jpg" alt="CUMA les 6 Terroirs" class="subview-banner-img">
@@ -927,10 +1125,7 @@
       </div>
 
       <div class="form-body">
-        <!-- ÉTAPE 1 : LISTE DES MATÉRIELS À CHOISIR -->
         <div id="carnet-engins-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
-
-        <!-- ÉTAPE 2 : HISTORIQUE DES ENTRETIENS DU MATÉRIEL SÉLECTIONNÉ -->
         <div id="carnet-view-list" class="carnet-list-container" style="display: none;"></div>
       </div>
     </div>
@@ -1190,8 +1385,10 @@
     const LOCAL_CACHE_KEY = "CUMA_CONFIG_CACHE_V2";
 
     // Droits d'accès à la section Administration :
+    // - Charlotte ("2412") uniquement : Mes tâches & rappels
     // - Charlotte ("2412") et Jean-Paul ("0102") : Relevé facturation, Accès matériel sans QR code, Carnet d'entretien
     // - Laurent ("2608") : Carnet d'entretien uniquement
+    const CODE_CHARLOTTE = "2412";
     const CODES_ADMIN_COMPLET = ["2412", "0102"];
     const CODES_ADMIN_CARNET = ["2412", "0102", "2608"];
 
@@ -1206,8 +1403,8 @@
     let texteExportFacturation = "";
     let htmlExportFacturation = "";
     let dernierEnregistrementRecap = null;
+    let afficherTachesFaites = false;
 
-    // Restaure immédiatement les dernières données connues pour une ouverture instantanée
     try {
       const saved = localStorage.getItem(LOCAL_CACHE_KEY);
       if (saved) configData = JSON.parse(saved);
@@ -1221,6 +1418,10 @@
           configData = data;
           try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
           mettreAJourBadgeParcAccueil();
+          mettreAJourBadgeTachesAccueil();
+          if (document.getElementById("taches-view").style.display === "block") {
+            afficherListesTachesAdmin();
+          }
           const inputAccueil = document.getElementById("input-code-accueil");
           if (inputAccueil && inputAccueil.value.trim().length === 4 && !currentCodeConnecte) {
             verifierCodeAccueil();
@@ -1235,6 +1436,51 @@
           chargementEnCours = null;
         });
       return chargementEnCours;
+    }
+
+    function obtenirDateAujourdhuiIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function obtenirTachesActivesEtFaites() {
+      const toutes = (configData && configData.tachesAdmin) ? configData.tachesAdmin : [];
+      const aujourdhuiIso = obtenirDateAujourdhuiIso();
+
+      // Tâches "À faire" visibles uniquement si leur date d'apparition est <= aujourd'hui
+      const aFaire = toutes.filter(t => {
+        if (t.statut !== "À faire") return false;
+        if (t.dateApparitionIso && t.dateApparitionIso > aujourdhuiIso) return false;
+        return true;
+      });
+
+      // Tâches "Fait" classées de la plus récente à la plus ancienne
+      const faites = toutes
+        .filter(t => t.statut === "Fait")
+        .sort((a, b) => {
+          const da = a.dateRealisationIso || "";
+          const db = b.dateRealisationIso || "";
+          return db.localeCompare(da);
+        });
+
+      return { aFaire, faites };
+    }
+
+    function mettreAJourBadgeTachesAccueil() {
+      const badge = document.getElementById("taches-live-badge");
+      if (!badge || currentCodeConnecte !== CODE_CHARLOTTE) return;
+      const { aFaire } = obtenirTachesActivesEtFaites();
+      badge.style.display = "inline-block";
+      if (aFaire.length > 0) {
+        badge.className = "live-pill warn";
+        badge.innerText = `${aFaire.length} à faire`;
+      } else {
+        badge.className = "live-pill ok";
+        badge.innerText = "À jour";
+      }
     }
 
     function mettreAJourBadgeParcAccueil() {
@@ -1294,10 +1540,12 @@
       document.getElementById("user-session-name").innerText = "Bonjour " + nomAffiche;
       document.getElementById("user-avatar-initials").innerText = nomAffiche.charAt(0).toUpperCase();
 
+      const estCharlotte = (code === CODE_CHARLOTTE);
       const estAdminComplet = CODES_ADMIN_COMPLET.includes(code);
       const estAdminCarnet = CODES_ADMIN_CARNET.includes(code);
 
       document.getElementById("gestion-access-section").style.display = estAdminCarnet ? "block" : "none";
+      document.getElementById("btn-admin-taches").style.display = estCharlotte ? "flex" : "none";
       document.getElementById("btn-admin-factu").style.display = estAdminComplet ? "flex" : "none";
       document.getElementById("btn-admin-materiel").style.display = estAdminComplet ? "flex" : "none";
       document.getElementById("btn-admin-carnet").style.display = estAdminCarnet ? "flex" : "none";
@@ -1305,6 +1553,7 @@
       document.getElementById("home-login-box").style.display = "none";
       document.getElementById("home-dashboard").style.display = "block";
       mettreAJourBadgeParcAccueil();
+      mettreAJourBadgeTachesAccueil();
     }
 
     function deconnecterUtilisateur() {
@@ -1315,6 +1564,230 @@
       document.getElementById("parc-card").style.display = "none";
       document.getElementById("home-dashboard").style.display = "none";
       document.getElementById("home-login-box").style.display = "flex";
+    }
+
+    // --- VUE 0 ADMINISTRATION : MES TÂCHES & RAPPELS (CHARLOTTE : 2412) ---
+    async function ouvrirVueTachesAdmin() {
+      if (currentCodeConnecte !== CODE_CHARLOTTE) {
+        alert("Accès réservé.");
+        return;
+      }
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("gestion-view").style.display = "none";
+      document.getElementById("carnet-view").style.display = "none";
+      document.getElementById("factu-view").style.display = "none";
+      document.getElementById("form-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "block";
+
+      document.getElementById("input-nouvelle-tache").value = "";
+      document.getElementById("select-tache-recurrence").value = "";
+      document.getElementById("input-tache-echeance").value = obtenirDateAujourdhuiIso();
+      adapterChampsNouvelleTache();
+
+      afficherListesTachesAdmin();
+
+      try {
+        await rafraichirConfigEnArrierePlan();
+        afficherListesTachesAdmin();
+      } catch (e) {}
+    }
+
+    function adapterChampsNouvelleTache() {
+      const rec = document.getElementById("select-tache-recurrence").value;
+      const groupEch = document.getElementById("group-tache-echeance");
+      const groupDelai = document.getElementById("group-tache-delai");
+      if (rec) {
+        groupEch.style.display = "flex";
+        groupDelai.style.display = "flex";
+      } else {
+        groupEch.style.display = "none";
+        groupDelai.style.display = "none";
+      }
+    }
+
+    function afficherListesTachesAdmin() {
+      const { aFaire, faites } = obtenirTachesActivesEtFaites();
+      const divAFaire = document.getElementById("liste-taches-a-faire");
+      const divFaites = document.getElementById("liste-taches-faites");
+      const labelAFaire = document.getElementById("label-taches-a-faire");
+      const txtToggle = document.getElementById("txt-toggle-taches-faites");
+
+      labelAFaire.innerText = `À faire (${aFaire.length})`;
+      txtToggle.innerText = `${afficherTachesFaites ? "Masquer" : "Voir"} les tâches terminées (${faites.length})`;
+      document.getElementById("chevron-taches-faites").innerText = afficherTachesFaites ? "▲" : "▼";
+      divFaites.style.display = afficherTachesFaites ? "flex" : "none";
+
+      if (aFaire.length === 0) {
+        divAFaire.innerHTML = `<div class="status-pill dispo" style="text-align:center;">🎉 Aucune tâche en attente pour le moment !</div>`;
+      } else {
+        let htmlAFaire = "";
+        aFaire.forEach(t => {
+          let classeItem = "";
+          let classeTag = "manuel";
+          if (t.source && t.source.toLowerCase().includes("alerte")) {
+            classeItem = "alerte";
+            classeTag = "alerte";
+          } else if (t.recurrence) {
+            classeItem = "recurrent";
+            classeTag = "recurrent";
+          }
+
+          const texteDate = t.dateApparitionFr || t.dateCreationFr || "";
+          htmlAFaire += `
+            <div class="todo-item ${classeItem}">
+              <input type="checkbox" class="todo-checkbox" onchange="cocherTacheAdmin('${t.id.replace(/'/g, "\\'")}', this)">
+              <div class="todo-content">
+                <span class="todo-title">${t.tache}</span>
+                <div class="todo-meta">
+                  <span class="todo-tag ${classeTag}">${t.source || "Manuel"}</span>
+                  ${texteDate ? `<span>Depuis le ${texteDate}</span>` : ""}
+                </div>
+              </div>
+              <button type="button" class="btn-todo-del" title="Supprimer" onclick="supprimerTacheAdminUI('${t.id.replace(/'/g, "\\'")}')">✕</button>
+            </div>
+          `;
+        });
+        divAFaire.innerHTML = htmlAFaire;
+      }
+
+      if (faites.length === 0) {
+        divFaites.innerHTML = `<div style="font-size:13px;color:#64748b;text-align:center;padding:8px;">Aucune tâche terminée enregistrée.</div>`;
+      } else {
+        let htmlFaites = "";
+        faites.forEach(t => {
+          htmlFaites += `
+            <div class="todo-item done">
+              <input type="checkbox" class="todo-checkbox" checked disabled>
+              <div class="todo-content">
+                <span class="todo-title">${t.tache}</span>
+                <div class="todo-meta">
+                  <span>✅ Fait le <strong>${t.dateRealisationFr || "—"}</strong></span>
+                </div>
+              </div>
+              <button type="button" class="btn-todo-del" title="Supprimer de l'historique" onclick="supprimerTacheAdminUI('${t.id.replace(/'/g, "\\'")}')">✕</button>
+            </div>
+          `;
+        });
+        divFaites.innerHTML = htmlFaites;
+      }
+    }
+
+    function basculerAffichageTachesFaites() {
+      afficherTachesFaites = !afficherTachesFaites;
+      afficherListesTachesAdmin();
+    }
+
+    async function ajouterNouvelleTacheAdmin() {
+      const inputTxt = document.getElementById("input-nouvelle-tache");
+      const texte = inputTxt.value.trim();
+      if (!texte) {
+        alert("Veuillez saisir le texte de la tâche.");
+        return;
+      }
+
+      const freq = document.getElementById("select-tache-recurrence").value;
+      const echeance = document.getElementById("input-tache-echeance").value;
+      const delaiJours = Number(document.getElementById("select-tache-delai").value) || 0;
+
+      let dateApparitionIso = obtenirDateAujourdhuiIso();
+      let recurrencePayload = "";
+
+      if (freq) {
+        if (!echeance) {
+          alert("Veuillez choisir la date de la prochaine échéance.");
+          return;
+        }
+        const parts = echeance.split("-");
+        const dEch = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        dEch.setDate(dEch.getDate() - delaiJours);
+        const y = dEch.getFullYear();
+        const m = String(dEch.getMonth() + 1).padStart(2, "0");
+        const d = String(dEch.getDate()).padStart(2, "0");
+        dateApparitionIso = `${y}-${m}-${d}`;
+        recurrencePayload = `${freq}|${delaiJours}`;
+      }
+
+      const btn = document.getElementById("btn-ajouter-tache");
+      btn.disabled = true;
+      btn.innerText = "⏳ Enregistrement...";
+
+      try {
+        const res = await fetch(URL_API_CUMA, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "AjouterTacheAdmin",
+            code: currentCodeConnecte,
+            tache: texte,
+            dateApparition: dateApparitionIso,
+            recurrence: recurrencePayload
+          })
+        });
+        const result = await res.json();
+        if (result.status === "ok") {
+          try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
+          inputTxt.value = "";
+          document.getElementById("select-tache-recurrence").value = "";
+          adapterChampsNouvelleTache();
+          await rafraichirConfigEnArrierePlan();
+          if (dateApparitionIso > obtenirDateAujourdhuiIso()) {
+            alert("✅ Tâche récurrente programmée ! Elle restera masquée jusqu'au " + formaterDateFr(dateApparitionIso) + ".");
+          }
+        } else {
+          alert("Erreur : " + (result.message || "Impossible d'ajouter la tâche."));
+        }
+      } catch (err) {
+        alert("Erreur de connexion.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "+ Ajouter à ma liste";
+      }
+    }
+
+    async function cocherTacheAdmin(idTache, checkboxEl) {
+      if (checkboxEl) checkboxEl.disabled = true;
+      try {
+        const res = await fetch(URL_API_CUMA, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "ValiderTacheAdmin",
+            code: currentCodeConnecte,
+            id: idTache
+          })
+        });
+        const result = await res.json();
+        if (result.status === "ok") {
+          try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
+          await rafraichirConfigEnArrierePlan();
+        } else {
+          if (checkboxEl) { checkboxEl.checked = false; checkboxEl.disabled = false; }
+          alert("Erreur : " + (result.message || "Action impossible."));
+        }
+      } catch (err) {
+        if (checkboxEl) { checkboxEl.checked = false; checkboxEl.disabled = false; }
+        alert("Erreur de connexion.");
+      }
+    }
+
+    async function supprimerTacheAdminUI(idTache) {
+      if (!confirm("Supprimer définitivement cette tâche ?")) return;
+      try {
+        const res = await fetch(URL_API_CUMA, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "SupprimerTacheAdmin",
+            code: currentCodeConnecte,
+            id: idTache
+          })
+        });
+        const result = await res.json();
+        if (result.status === "ok") {
+          try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
+          await rafraichirConfigEnArrierePlan();
+        }
+      } catch (err) {
+        alert("Erreur de connexion.");
+      }
     }
 
     async function chargerInfoBandeau() {
@@ -1429,6 +1902,7 @@
       }
 
       document.getElementById("home-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
@@ -1464,6 +1938,7 @@
       }
 
       document.getElementById("home-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
@@ -1604,6 +2079,7 @@
       }
 
       document.getElementById("home-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
@@ -2065,6 +2541,7 @@
       currentEngin = null;
 
       document.getElementById("home-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
@@ -2140,6 +2617,7 @@
 
       isModeCarburant = false;
       document.getElementById("home-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
@@ -2674,6 +3152,7 @@
 
     function retourAccueil() {
       currentCarnetEnginSelectionne = "";
+      document.getElementById("taches-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "none";
