@@ -1033,11 +1033,16 @@
       </div>
 
       <div class="form-body">
-        <!-- Formulaire d'ajout rapide -->
-        <div class="todo-add-box">
+        <!-- Bouton compact pour ouvrir/fermer l'ajout -->
+        <button type="button" class="btn-submit rose-btn" id="btn-toggle-ajout-tache" onclick="basculerFormulaireAjoutTache()" style="padding: 11px 14px; font-size: 14px;">
+          + Nouvelle tâche
+        </button>
+
+        <!-- Formulaire d'ajout replié par défaut -->
+        <div class="todo-add-box" id="todo-add-box" style="display: none;">
           <div class="field-group">
-            <label for="input-nouvelle-tache">Nouvelle tâche à ne pas oublier</label>
-            <input type="text" id="input-nouvelle-tache" placeholder="Ex : Commander filtres tracteur, Déclaration TVA...">
+            <label for="input-nouvelle-tache">Libellé de la tâche</label>
+            <input type="text" id="input-nouvelle-tache" placeholder="Ex : Commander filtres tracteur, TVA...">
           </div>
 
           <div style="display: flex; gap: 10px;">
@@ -1069,9 +1074,14 @@
             </select>
           </div>
 
-          <button type="button" class="btn-submit rose-btn" id="btn-ajouter-tache" onclick="ajouterNouvelleTacheAdmin()" style="padding: 12px; font-size: 14px;">
-            + Ajouter à ma liste
-          </button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-back" onclick="basculerFormulaireAjoutTache(false)" style="padding: 11px 14px;">
+              Annuler
+            </button>
+            <button type="button" class="btn-submit rose-btn" id="btn-ajouter-tache" onclick="ajouterNouvelleTacheAdmin()" style="padding: 11px 14px; font-size: 14px; flex: 1;">
+              Enregistrer
+            </button>
+          </div>
         </div>
 
         <!-- Liste des tâches actives ("À faire") -->
