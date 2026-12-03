@@ -1577,6 +1577,21 @@
     }
 
     // --- VUE 0 ADMINISTRATION : MES TÂCHES & RAPPELS (CHARLOTTE : 2412) ---
+    function basculerFormulaireAjoutTache(forcerEtat) {
+      const box = document.getElementById("todo-add-box");
+      const btnOpen = document.getElementById("btn-toggle-ajout-tache");
+      const doitOuvrir = (typeof forcerEtat === "boolean") ? forcerEtat : (box.style.display === "none");
+
+      if (doitOuvrir) {
+        box.style.display = "flex";
+        btnOpen.style.display = "none";
+        document.getElementById("input-nouvelle-tache").focus();
+      } else {
+        box.style.display = "none";
+        btnOpen.style.display = "block";
+      }
+    }
+
     async function ouvrirVueTachesAdmin() {
       if (currentCodeConnecte !== CODE_CHARLOTTE) {
         alert("Accès réservé.");
@@ -1594,6 +1609,7 @@
       document.getElementById("select-tache-recurrence").value = "";
       document.getElementById("input-tache-echeance").value = obtenirDateAujourdhuiIso();
       adapterChampsNouvelleTache();
+      basculerFormulaireAjoutTache(false);
 
       afficherListesTachesAdmin();
 
@@ -1739,6 +1755,7 @@
           inputTxt.value = "";
           document.getElementById("select-tache-recurrence").value = "";
           adapterChampsNouvelleTache();
+          basculerFormulaireAjoutTache(false);
           await rafraichirConfigEnArrierePlan();
           if (dateApparitionIso > obtenirDateAujourdhuiIso()) {
             alert("✅ Tâche récurrente programmée ! Elle restera masquée jusqu'au " + formaterDateFr(dateApparitionIso) + ".");
@@ -1750,7 +1767,7 @@
         alert("Erreur de connexion.");
       } finally {
         btn.disabled = false;
-        btn.innerText = "+ Ajouter à ma liste";
+        btn.innerText = "Enregistrer";
       }
     }
 
