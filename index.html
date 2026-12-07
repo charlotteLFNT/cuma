@@ -2828,6 +2828,9 @@
         inputObs.placeholder = "Signaler une anomalie ou une panne...";
         costBox.style.display = "none";
         btnSubmit.innerText = "Valider le début d'utilisation";
+        if (currentEngin && currentEngin.dernierCompteurFin > 0 && !document.getElementById("input-compteur").value) {
+          document.getElementById("input-compteur").value = currentEngin.dernierCompteurFin;
+        }
         if (currentAdherentConnecte && configData.listeAdherents.includes(currentAdherentConnecte)) {
           document.getElementById("select-adherent").value = currentAdherentConnecte;
         }
@@ -2839,12 +2842,14 @@
         labelObs.innerText = "Observations et remarques (facultatif)";
         inputObs.placeholder = "Signaler une anomalie ou une panne...";
         btnSubmit.innerText = "Valider la fin d'utilisation";
+        if (currentEngin && Number(document.getElementById("input-compteur").value) === currentEngin.dernierCompteurFin) {
+          document.getElementById("input-compteur").value = "";
+        }
         if (currentEngin && currentEngin.statut === "En cours" && currentEngin.utilisateur) {
           document.getElementById("select-adherent").value = currentEngin.utilisateur;
         }
         calculerCoutEnDirect();
       }
-    }
 
     function calculerCoutEnDirect() {
       const action = document.getElementById("select-action").value;
