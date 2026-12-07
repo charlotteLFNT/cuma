@@ -1392,7 +1392,7 @@
     const URL_BANDEAU_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTDtdxYbPsicXyb_nmtULSSztJyP92ByPNiSopCIcxmepD60NZMn63ruQfVyUQpCgiFPNDRajWqrMvI/pub?output=csv";
     const URL_STATUT_PARC_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRpzFznU5JVeUmjl-7KE2dFempJaADAqVIvDOupZtPZZIWidZEW1Zz7DvVuCDD6OSiSsS3eX0PRpk2k/pub?output=csv";
     const URL_API_CUMA = "https://script.google.com/macros/s/AKfycbww4duGXidOOYCY2_7UcC4EvwOPY5sPKzysyOq5kDpbo_ksSIWkTuziRL9YGUN57oNh/exec";
-    const LOCAL_CACHE_KEY = "CUMA_CONFIG_CACHE_V2";
+    const SAVED_USER_CODE_KEY = "CUMA_SAVED_USER_CODE";
 
     // Droits d'accès à la section Administration :
     // - Charlotte ("2412") uniquement : Mes tâches & rappels
@@ -1545,6 +1545,7 @@
       if (!configData || !configData.adherents[code]) return;
       currentCodeConnecte = code;
       currentAdherentConnecte = configData.adherents[code];
+      try { localStorage.setItem(SAVED_USER_CODE_KEY, code); } catch (e) {}
       const nomAffiche = (code === "0102") ? "Jean-Paul" : currentAdherentConnecte;
 
       document.getElementById("user-session-name").innerText = "Bonjour " + nomAffiche;
@@ -1569,6 +1570,7 @@
     function deconnecterUtilisateur() {
       currentCodeConnecte = "";
       currentAdherentConnecte = "";
+      try { localStorage.removeItem(SAVED_USER_CODE_KEY); } catch (e) {}
       document.getElementById("input-code-accueil").value = "";
       document.getElementById("greeting-accueil").style.display = "none";
       document.getElementById("parc-card").style.display = "none";
@@ -2766,6 +2768,7 @@
       if (configData && configData.adherents[code]) {
         currentCodeConnecte = code;
         currentAdherentConnecte = configData.adherents[code];
+        try { localStorage.setItem(SAVED_USER_CODE_KEY, code); } catch (e) {}
         const nomAffiche = (code === "0102") ? "Jean-Paul" : currentAdherentConnecte;
         box.className = "greeting-box greeting-ok";
         box.innerText = "✅ Bonjour " + nomAffiche;
@@ -3205,12 +3208,22 @@
     window.addEventListener("DOMContentLoaded", () => {
       chargerInfoBandeau();
       if (configData) mettreAJourBadgeParcAccueil();
+
+      let savedCode = "";
+      try { savedCode = localStorage.getItem(SAVED_USER_CODE_KEY) || ""; } catch (e) {}
+      if (savedCode && configData && configData.adherents && configData.adherents[savedCode]) {
+        currentCodeConnecte = savedCode;
+        currentAdherentConnecte = configData.adherents[savedCode];
+      }
+
       rafraichirConfigEnArrierePlan().catch(() => {});
 
       const params = new URLSearchParams(window.location.search);
       const enginParam = params.get("engin");
       if (enginParam) {
         ouvrirFormulaireEngin(enginParam);
+      } else if (currentCodeConnecte && configData && configData.adherents[currentCodeConnecte]) {
+        ouvrirSessionUtilisateur(currentCodeConnecte);
       }
     });
 
