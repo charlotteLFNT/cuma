@@ -1392,6 +1392,7 @@
     const URL_BANDEAU_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTDtdxYbPsicXyb_nmtULSSztJyP92ByPNiSopCIcxmepD60NZMn63ruQfVyUQpCgiFPNDRajWqrMvI/pub?output=csv";
     const URL_STATUT_PARC_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRpzFznU5JVeUmjl-7KE2dFempJaADAqVIvDOupZtPZZIWidZEW1Zz7DvVuCDD6OSiSsS3eX0PRpk2k/pub?output=csv";
     const URL_API_CUMA = "https://script.google.com/macros/s/AKfycbww4duGXidOOYCY2_7UcC4EvwOPY5sPKzysyOq5kDpbo_ksSIWkTuziRL9YGUN57oNh/exec";
+    const LOCAL_CACHE_KEY = "CUMA_CONFIG_CACHE_V2";
     const SAVED_USER_CODE_KEY = "CUMA_SAVED_USER_CODE";
 
     // Droits d'accès à la section Administration :
@@ -2850,8 +2851,10 @@
         }
         calculerCoutEnDirect();
       }
+    }
 
     function calculerCoutEnDirect() {
+
       const action = document.getElementById("select-action").value;
       const costBox = document.getElementById("cost-box");
 
