@@ -944,6 +944,22 @@
             </div>
           </button>
 
+          <!-- Mes utilisations (Historique personnel de l'adhérent) -->
+          <button class="btn-action" onclick="ouvrirVueMesUtilisations()">
+            <div class="action-left">
+              <div class="icon-badge blue">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="action-text">
+                <span class="action-title">Mes utilisations</span>
+                <span class="action-sub">Mon historique matériel & carburant</span>
+              </div>
+            </div>
+            <div class="action-right">
+              <span class="chevron">›</span>
+            </div>
+          </button>
+
           <!-- SECTION ADMINISTRATION (SELON DROITS UTILISATEUR) -->
           <div id="gestion-access-section" class="gestion-divider" style="display: none;">
             <div class="section-label">Administration</div>
@@ -1137,6 +1153,43 @@
       <div class="form-body">
         <div id="carnet-engins-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
         <div id="carnet-view-list" class="carnet-list-container" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- VUE HISTORIQUE PERSONNEL ADHÉRENT -->
+    <div class="form-card" id="mes-utilisations-view">
+      <img src="banniere-cuma.jpg" alt="CUMA les 6 Terroirs" class="subview-banner-img">
+      <div class="subview-header">
+        <div class="subview-header-left">
+          <div class="subview-accent blue"></div>
+          <div>
+            <h2>Mes utilisations</h2>
+            <p id="mes-utilisations-subtitle">Historique personnel</p>
+          </div>
+        </div>
+        <button class="btn-back" onclick="retourAccueil()">← Retour</button>
+      </div>
+
+      <div class="form-body">
+        <div style="display: flex; gap: 10px;">
+          <div class="field-group" style="flex: 1;">
+            <label for="select-perso-type">Catégorie</label>
+            <select id="select-perso-type" onchange="afficherMesUtilisations()">
+              <option value="Engin">🚜 Matériel</option>
+              <option value="Carburant">⛽ Carburant</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex: 1;">
+            <label for="select-perso-periode">Période</label>
+            <select id="select-perso-periode" onchange="afficherMesUtilisations()">
+              <option value="MOIS_COURS" selected>Mois en cours</option>
+              <option value="MOIS_PREC">Mois précédent</option>
+              <option value="ANNEE">Année en cours</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="mes-utilisations-results" style="display: flex; flex-direction: column; gap: 12px;"></div>
       </div>
     </div>
 
@@ -1605,6 +1658,7 @@
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("taches-view").style.display = "block";
 
@@ -1935,6 +1989,7 @@
       document.getElementById("taches-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "block";
 
@@ -1971,6 +2026,7 @@
       document.getElementById("taches-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "block";
 
@@ -2575,6 +2631,7 @@
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
       document.getElementById("form-view").style.display = "block";
       document.getElementById("form-engin-title").innerText = "Suivi Carburant";
       document.getElementById("form-engin-subtitle").innerText = "CUMA — Gestion de la cuve GNR";
@@ -2651,6 +2708,7 @@
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
       document.getElementById("form-view").style.display = "block";
       document.getElementById("form-engin-title").innerText = "Suivi " + nomEngin;
       document.getElementById("form-engin-subtitle").innerText = "CUMA — Enregistrement d'utilisation";
@@ -3188,6 +3246,149 @@
       }
     }
 
+// --- VUE HISTORIQUE PERSONNEL ADHÉRENT (STRICTEMENT FILTRÉ SUR L'ADHÉRENT CONNECTÉ) ---
+    async function ouvrirVueMesUtilisations() {
+      if (!currentCodeConnecte || !currentAdherentConnecte) {
+        alert("Veuillez vous connecter avec votre code personnel.");
+        return;
+      }
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "none";
+      document.getElementById("gestion-view").style.display = "none";
+      document.getElementById("carnet-view").style.display = "none";
+      document.getElementById("factu-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
+      document.getElementById("form-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "block";
+
+      document.getElementById("mes-utilisations-subtitle").innerText = "Relevé de " + currentAdherentConnecte;
+      afficherMesUtilisations();
+
+      try {
+        await rafraichirConfigEnArrierePlan();
+        afficherMesUtilisations();
+      } catch (e) {}
+    }
+
+    function afficherMesUtilisations() {
+      const type = document.getElementById("select-perso-type").value;
+      const periode = document.getElementById("select-perso-periode").value;
+      const container = document.getElementById("mes-utilisations-results");
+
+      if (!configData || !currentAdherentConnecte) {
+        container.innerHTML = "<div style='font-size:13px;color:#64748b;text-align:center;padding:12px;'>Chargement de votre historique...</div>";
+        return;
+      }
+
+      const now = new Date();
+      const anneeActuelle = now.getFullYear();
+      const moisActuel = now.getMonth(); // 0 à 11
+
+      let dateDeb = "";
+      let dateFin = "";
+      let libellePeriode = "";
+
+      if (periode === "MOIS_COURS") {
+        dateDeb = `${anneeActuelle}-${String(moisActuel + 1).padStart(2, "0")}-01`;
+        dateFin = `${anneeActuelle}-${String(moisActuel + 1).padStart(2, "0")}-31`;
+        libellePeriode = "ce mois-ci";
+      } else if (periode === "MOIS_PREC") {
+        const dPrev = new Date(anneeActuelle, moisActuel - 1, 1);
+        const yPrev = dPrev.getFullYear();
+        const mPrev = String(dPrev.getMonth() + 1).padStart(2, "0");
+        dateDeb = `${yPrev}-${mPrev}-01`;
+        dateFin = `${yPrev}-${mPrev}-31`;
+        libellePeriode = "le mois dernier";
+      } else {
+        dateDeb = `${anneeActuelle}-01-01`;
+        dateFin = `${anneeActuelle}-12-31`;
+        libellePeriode = `en ${anneeActuelle}`;
+      }
+
+      const nomAdhNormalise = currentAdherentConnecte.trim().toLowerCase();
+
+      if (type === "Engin") {
+        const utils = (configData.historiqueUtilisations || []).filter(u =>
+          u.adherent && u.adherent.trim().toLowerCase() === nomAdhNormalise &&
+          u.dateIso >= dateDeb && u.dateIso <= dateFin
+        );
+
+        if (utils.length === 0) {
+          container.innerHTML = `<div class="status-pill info" style="text-align:center;">Aucune utilisation de matériel enregistrée à votre nom ${libellePeriode}.</div>`;
+          return;
+        }
+
+        let totalHeures = 0;
+        let totalHT = 0;
+        let html = "";
+
+        utils.forEach(e => {
+          totalHeures += e.duree;
+          totalHT += e.montantHT;
+          const optTxt = e.option ? ` + ${e.option}` : "";
+          const compteurTxt = e.debut > 0 ? `${e.debut} → ${e.fin} h` : `Fin : ${e.fin} h`;
+          html += `
+            <div class="factu-line">
+              <strong>🚜 ${e.materiel}${optTxt}</strong> — ${e.dateFr}<br>
+              Durée : <strong>${e.duree.toFixed(1).replace('.', ',')} h</strong> (${compteurTxt}) × ${e.tarifHoraire.toFixed(2).replace('.', ',')} €/h = <strong>${e.montantHT.toFixed(2).replace('.', ',')} € H.T.</strong>
+              ${e.obs ? `<br><span style="color:#64748b;font-size:12px;">Note : ${e.obs}</span>` : ""}
+            </div>
+          `;
+        });
+
+        html = `
+          <div class="cost-box" style="display:block;">
+            <div class="cost-box-row">
+              <span>Cumul heures (${libellePeriode}) :</span>
+              <strong>${totalHeures.toFixed(1).replace('.', ',')} h</strong>
+            </div>
+            <div class="cost-box-total">
+              <span>Total estimé H.T. :</span>
+              <span>${totalHT.toFixed(2).replace('.', ',')} €</span>
+            </div>
+          </div>
+        ` + html;
+
+        container.innerHTML = html;
+      } else {
+        const carbs = (configData.historiqueCarburant || []).filter(c =>
+          c.adherent && c.adherent.trim().toLowerCase() === nomAdhNormalise &&
+          c.dateIso >= dateDeb && c.dateIso <= dateFin
+        );
+
+        if (carbs.length === 0) {
+          container.innerHTML = `<div class="status-pill info" style="text-align:center;">Aucun retrait de carburant enregistré à votre nom ${libellePeriode}.</div>`;
+          return;
+        }
+
+        let totalLitres = 0;
+        let html = "";
+
+        carbs.forEach(c => {
+          totalLitres += c.litres;
+          html += `
+            <div class="factu-line">
+              <strong>⛽ Carburant (GNR)</strong> — ${c.dateFr}<br>
+              Quantité : <strong>${c.litres.toFixed(1).replace('.', ',')} L</strong> (Index pompe : ${c.indexCuve})
+              ${c.obs ? `<br><span style="color:#64748b;font-size:12px;">Note : ${c.obs}</span>` : ""}
+            </div>
+          `;
+        });
+
+        html = `
+          <div class="cost-box" style="display:block;">
+            <div class="cost-box-total">
+              <span>Total Carburant (${libellePeriode}) :</span>
+              <span>${totalLitres.toFixed(1).replace('.', ',')} L</span>
+            </div>
+          </div>
+        ` + html;
+
+        container.innerHTML = html;
+      }
+    }
+    
     function retourAccueil() {
       currentCarnetEnginSelectionne = "";
       document.getElementById("taches-view").style.display = "none";
@@ -3195,6 +3396,7 @@
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
       document.getElementById("home-view").style.display = "block";
 
       if (currentCodeConnecte && configData && configData.adherents[currentCodeConnecte]) {
