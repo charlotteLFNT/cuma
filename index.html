@@ -1547,7 +1547,7 @@
       currentCodeConnecte = code;
       currentAdherentConnecte = configData.adherents[code];
       try { localStorage.setItem(SAVED_USER_CODE_KEY, code); } catch (e) {}
-      const nomAffiche = (code === "0102") ? "Jean-Paul" : currentAdherentConnecte;
+      const nomAffiche = (code === "2412") ? "Charlie" : (code === "0102") ? "Jean-Paul" : currentAdherentConnecte;
 
       document.getElementById("user-session-name").innerText = "Bonjour " + nomAffiche;
       document.getElementById("user-avatar-initials").innerText = nomAffiche.charAt(0).toUpperCase();
@@ -2770,7 +2770,7 @@
         currentCodeConnecte = code;
         currentAdherentConnecte = configData.adherents[code];
         try { localStorage.setItem(SAVED_USER_CODE_KEY, code); } catch (e) {}
-        const nomAffiche = (code === "0102") ? "Jean-Paul" : currentAdherentConnecte;
+        const nomAffiche = (code === "2412") ? "Charlie" : (code === "0102") ? "Jean-Paul" : currentAdherentConnecte;
         box.className = "greeting-box greeting-ok";
         box.innerText = "✅ Bonjour " + nomAffiche;
         box.style.display = "block";
