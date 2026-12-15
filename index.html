@@ -3718,8 +3718,12 @@
       }
     }
 
-    async function supprimerLigneSheetUI(nomMateriel, rowNum) {
+    async function supprimerLigneSheetUI(nomMateriel, rowNum, btn) {
       if (!confirm(`Supprimer définitivement la ligne ${rowNum} de ${nomMateriel} dans Google Sheets ?`)) return;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = "⏳ Suppression...";
+      }
       try {
         const res = await fetch(URL_API_CUMA, {
           method: "POST",
@@ -3735,11 +3739,20 @@
           try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
           await rafraichirConfigEnArrierePlan();
           afficherLignesSheetPourMateriel(nomMateriel);
+          alert("✅ Ligne supprimée dans Google Sheets !");
         } else {
           alert("Erreur : " + (result.message || "Suppression impossible."));
+          if (btn) {
+            btn.disabled = false;
+            btn.innerText = "🗑️ Supprimer";
+          }
         }
       } catch (e) {
-        alert("Erreur de connexion.");
+        alert("Erreur de connexion : " + e.message);
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "🗑️ Supprimer";
+        }
       }
     }
     
