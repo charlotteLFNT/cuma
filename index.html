@@ -1028,12 +1028,27 @@
                   <span class="chevron">›</span>
                 </div>
               </button>
+              <!-- 4. Consulter les données Sheets (Charlotte uniquement : code 2412) -->
+              <button id="btn-admin-sheets" class="btn-action btn-gestion" onclick="ouvrirVueSheetsAdmin()" style="display: none;">
+                <div class="action-left">
+                  <div class="icon-badge emerald">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                  </div>
+                  <div class="action-text">
+                    <span class="action-title">Consulter les données Sheets</span>
+                    <span class="action-sub">Voir, corriger ou supprimer les saisies</span>
+                  </div>
+                </div>
+                <div class="action-right">
+                  <span class="chevron">›</span>
+                </div>
+              </button>
             </div>
           </div>
         </div>
       </div>
     </div>
-
+    
     <!-- VUE DÉDIÉE MES TÂCHES & RAPPELS (CHARLOTTE UNIQUEMENT : 2412) -->
     <div class="form-card" id="taches-view">
       <img src="banniere-cuma.jpg" alt="CUMA les 6 Terroirs" class="subview-banner-img">
@@ -1156,6 +1171,26 @@
       </div>
     </div>
 
+    <!-- VUE CONSULTATION & ÉDITION DES DONNÉES SHEETS (CHARLOTTE : 2412) -->
+    <div class="form-card" id="sheets-admin-view">
+      <img src="banniere-cuma.jpg" alt="CUMA les 6 Terroirs" class="subview-banner-img">
+      <div class="subview-header">
+        <div class="subview-header-left">
+          <div class="subview-accent"></div>
+          <div>
+            <h2 id="sheets-admin-title">Consulter les données Sheets</h2>
+            <p id="sheets-admin-subtitle">Choisissez un matériel ou le carburant</p>
+          </div>
+        </div>
+        <button class="btn-back" id="btn-back-sheets-admin" onclick="retourAccueil()">← Retour</button>
+      </div>
+
+      <div class="form-body">
+        <div id="sheets-admin-menu" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        <div id="sheets-admin-rows" style="display: none; flex-direction: column; gap: 12px;"></div>
+      </div>
+    </div>
+    
     <!-- VUE HISTORIQUE PERSONNEL ADHÉRENT -->
     <div class="form-card" id="mes-utilisations-view">
       <img src="banniere-cuma.jpg" alt="CUMA les 6 Terroirs" class="subview-banner-img">
@@ -1611,6 +1646,7 @@
 
       document.getElementById("gestion-access-section").style.display = estAdminCarnet ? "block" : "none";
       document.getElementById("btn-admin-taches").style.display = estCharlotte ? "flex" : "none";
+      document.getElementById("btn-admin-sheets").style.display = estCharlotte ? "flex" : "none";
       document.getElementById("btn-admin-factu").style.display = estAdminComplet ? "flex" : "none";
       document.getElementById("btn-admin-materiel").style.display = estAdminComplet ? "flex" : "none";
       document.getElementById("btn-admin-carnet").style.display = estAdminCarnet ? "flex" : "none";
@@ -1659,6 +1695,7 @@
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("mes-utilisations-view").style.display = "none";
+      document.getElementById("sheets-admin-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("taches-view").style.display = "block";
 
@@ -1990,6 +2027,7 @@
       document.getElementById("form-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("mes-utilisations-view").style.display = "none";
+      document.getElementById("sheets-admin-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("gestion-view").style.display = "block";
 
@@ -2027,6 +2065,7 @@
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("mes-utilisations-view").style.display = "none";
+      document.getElementById("sheets-admin-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "block";
 
@@ -3261,6 +3300,7 @@
       document.getElementById("factu-view").style.display = "none";
       document.getElementById("form-view").style.display = "none";
       document.getElementById("mes-utilisations-view").style.display = "block";
+      document.getElementById("sheets-admin-view").style.display = "none";
 
       document.getElementById("mes-utilisations-subtitle").innerText = "Relevé de " + currentAdherentConnecte;
       afficherMesUtilisations();
@@ -3388,6 +3428,320 @@
         container.innerHTML = html;
       }
     }
+
+    // --- VUE CONSULTATION & ÉDITION DES DONNÉES SHEETS (CHARLOTTE : 2412) ---
+    let currentSheetsMaterielSelectionne = "";
+
+    async function ouvrirVueSheetsAdmin() {
+      if (currentCodeConnecte !== CODE_CHARLOTTE) {
+        alert("Accès réservé.");
+        return;
+      }
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("taches-view").style.display = "none";
+      document.getElementById("gestion-view").style.display = "none";
+      document.getElementById("carnet-view").style.display = "none";
+      document.getElementById("factu-view").style.display = "none";
+      document.getElementById("mes-utilisations-view").style.display = "none";
+      document.getElementById("form-view").style.display = "none";
+      document.getElementById("sheets-admin-view").style.display = "block";
+
+      afficherMenuSheetsAdmin();
+
+      try {
+        await rafraichirConfigEnArrierePlan();
+        if (currentSheetsMaterielSelectionne) {
+          afficherLignesSheetPourMateriel(currentSheetsMaterielSelectionne);
+        } else {
+          afficherMenuSheetsAdmin();
+        }
+      } catch (e) {}
+    }
+
+    function afficherMenuSheetsAdmin() {
+      currentSheetsMaterielSelectionne = "";
+      document.getElementById("sheets-admin-title").innerText = "Consulter les données Sheets";
+      document.getElementById("sheets-admin-subtitle").innerText = "Choisissez un matériel ou le carburant";
+
+      const btnBack = document.getElementById("btn-back-sheets-admin");
+      btnBack.innerText = "← Retour";
+      btnBack.onclick = retourAccueil;
+
+      const menuDiv = document.getElementById("sheets-admin-menu");
+      const rowsDiv = document.getElementById("sheets-admin-rows");
+      rowsDiv.style.display = "none";
+      menuDiv.style.display = "flex";
+
+      if (!configData || !configData.materiels) {
+        menuDiv.innerHTML = "<div style='font-size:13px;color:#64748b;text-align:center;padding:12px;'>Chargement...</div>";
+        return;
+      }
+
+      let html = "";
+      configData.materiels.forEach(m => {
+        const nb = (m.lignesBrutes || []).length;
+        const iconeEngin = m.nom.toLowerCase().includes("mini-pelle")
+          ? `<img src="icone%20mini-pelle.png" alt="Mini-Pelle" style="width:22px;height:22px;object-fit:contain;">`
+          : `🚜`;
+        html += `
+          <button type="button" class="btn-gestion-engin" onclick="afficherLignesSheetPourMateriel('${m.nom.replace(/'/g, "\\'")}')">
+            <span style="display:inline-flex;align-items:center;gap:8px;">${iconeEngin}${m.nom}</span>
+            <span style="font-size:12px;font-weight:700;color:#64748b;">${nb} ligne(s) →</span>
+          </button>
+        `;
+      });
+
+      const nbCarb = (configData.lignesBrutesCarburant || []).length;
+      html += `
+        <button type="button" class="btn-gestion-engin" onclick="afficherLignesSheetPourMateriel('Carburant')">
+          <span style="display:inline-flex;align-items:center;gap:8px;">⛽ Carburant (GNR)</span>
+          <span style="font-size:12px;font-weight:700;color:#64748b;">${nbCarb} ligne(s) →</span>
+        </button>
+      `;
+
+      menuDiv.innerHTML = html;
+    }
+
+    function afficherLignesSheetPourMateriel(nomMateriel) {
+      currentSheetsMaterielSelectionne = nomMateriel;
+      document.getElementById("sheets-admin-title").innerText = nomMateriel;
+      document.getElementById("sheets-admin-subtitle").innerText = "Données enregistrées dans Google Sheets";
+
+      const btnBack = document.getElementById("btn-back-sheets-admin");
+      btnBack.innerText = "← Liste";
+      btnBack.onclick = afficherMenuSheetsAdmin;
+
+      const menuDiv = document.getElementById("sheets-admin-menu");
+      const rowsDiv = document.getElementById("sheets-admin-rows");
+      menuDiv.style.display = "none";
+      rowsDiv.style.display = "flex";
+
+      const listeAdh = (configData && configData.listeAdherents) ? configData.listeAdherents : [];
+      const listeOpts = (configData && configData.options) ? configData.options : [];
+
+      if (nomMateriel === "Carburant") {
+        const lignes = (configData && configData.lignesBrutesCarburant) ? configData.lignesBrutesCarburant : [];
+        if (lignes.length === 0) {
+          rowsDiv.innerHTML = `<div class="status-pill info" style="text-align:center;">Aucune saisie carburant enregistrée.</div>`;
+          return;
+        }
+
+        let html = "";
+        lignes.forEach(l => {
+          let optionsAdh = listeAdh.map(a => `<option value="${a}" ${a === l.adherent ? "selected" : ""}>${a}</option>`).join("");
+          if (l.adherent && !listeAdh.includes(l.adherent)) {
+            optionsAdh = `<option value="${l.adherent}" selected>${l.adherent}</option>` + optionsAdh;
+          }
+
+          html += `
+            <div class="factu-adh-card" style="border-left-color:#d97706;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13px;color:#92400e;">Ligne ${l.rowNum} — 📅 ${l.dateStr}</strong>
+                <button type="button" class="btn-todo-del" title="Supprimer cette ligne" onclick="supprimerLigneSheetUI('Carburant', ${l.rowNum})">🗑️ Supprimer</button>
+              </div>
+              <div class="field-group">
+                <label>Adhérent à facturer</label>
+                <select id="edit-carb-adh-${l.rowNum}">${optionsAdh}</select>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <div class="field-group" style="flex:1;">
+                  <label>Litres</label>
+                  <input type="number" step="0.1" id="edit-carb-litres-${l.rowNum}" value="${l.litres}">
+                </div>
+                <div class="field-group" style="flex:1;">
+                  <label>Index cuve</label>
+                  <input type="number" step="1" id="edit-carb-index-${l.rowNum}" value="${l.indexCuve}">
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Note</label>
+                <input type="text" id="edit-carb-obs-${l.rowNum}" value="${(l.obs || "").replace(/"/g, "&quot;")}">
+              </div>
+              <button type="button" class="btn-submit" style="padding:10px;font-size:13px;" onclick="sauvegarderModifCarburantSheet(${l.rowNum}, this)">
+                💾 Enregistrer la modification
+              </button>
+            </div>
+          `;
+        });
+        rowsDiv.innerHTML = html;
+      } else {
+        const engin = (configData && configData.materiels) ? configData.materiels.find(m => m.nom === nomMateriel) : null;
+        const lignes = (engin && engin.lignesBrutes) ? engin.lignesBrutes : [];
+
+        if (lignes.length === 0) {
+          rowsDiv.innerHTML = `<div class="status-pill info" style="text-align:center;">Aucune ligne enregistrée pour ${nomMateriel}.</div>`;
+          return;
+        }
+
+        const estMiniPelle = nomMateriel.toLowerCase().includes("mini-pelle");
+        let html = "";
+
+        lignes.forEach(l => {
+          let optionsAdh = listeAdh.map(a => `<option value="${a}" ${a === l.adherent ? "selected" : ""}>${a}</option>`).join("");
+          if (l.adherent && !listeAdh.includes(l.adherent)) {
+            optionsAdh = `<option value="${l.adherent}" selected>${l.adherent}</option>` + optionsAdh;
+          }
+
+          let optionsMat = `<option value="">Aucune option</option>` +
+            listeOpts.map(o => `<option value="${o.nom}" ${o.nom === l.option ? "selected" : ""}>${o.nom}</option>`).join("");
+          if (l.option && !listeOpts.some(o => o.nom === l.option)) {
+            optionsMat += `<option value="${l.option}" selected>${l.option}</option>`;
+          }
+
+          html += `
+            <div class="factu-adh-card" style="border-left-color:#1b4d3e;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13px;color:#1b4d3e;">Ligne ${l.rowNum} — 📅 ${l.dateStr}</strong>
+                <button type="button" class="btn-todo-del" title="Supprimer cette ligne" onclick="supprimerLigneSheetUI('${nomMateriel.replace(/'/g, "\\'")}', ${l.rowNum})">🗑️ Supprimer</button>
+              </div>
+              <div class="field-group">
+                <label>Action</label>
+                <select id="edit-eng-act-${l.rowNum}">
+                  <option value="Début d'utilisation" ${l.action === "Début d'utilisation" ? "selected" : ""}>Début d'utilisation</option>
+                  <option value="Fin d'utilisation" ${l.action === "Fin d'utilisation" ? "selected" : ""}>Fin d'utilisation</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Adhérent à facturer</label>
+                <select id="edit-eng-adh-${l.rowNum}">${optionsAdh}</select>
+              </div>
+              ${estMiniPelle ? `<input type="hidden" id="edit-eng-opt-${l.rowNum}" value="">` : `
+                <div class="field-group">
+                  <label>Matériel associé / Option</label>
+                  <select id="edit-eng-opt-${l.rowNum}">${optionsMat}</select>
+                </div>
+              `}
+              <div style="display:flex;gap:8px;">
+                <div class="field-group" style="flex:1;">
+                  <label>Compteur début</label>
+                  <input type="number" step="0.1" id="edit-eng-deb-${l.rowNum}" value="${l.compteurDebut}">
+                </div>
+                <div class="field-group" style="flex:1;">
+                  <label>Compteur fin</label>
+                  <input type="number" step="0.1" id="edit-eng-fin-${l.rowNum}" value="${l.compteurFin}">
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Observations</label>
+                <input type="text" id="edit-eng-obs-${l.rowNum}" value="${(l.obs || "").replace(/"/g, "&quot;")}">
+              </div>
+              <button type="button" class="btn-submit" style="padding:10px;font-size:13px;" onclick="sauvegarderModifEnginSheet('${nomMateriel.replace(/'/g, "\\'")}', ${l.rowNum}, this)">
+                💾 Enregistrer la modification
+              </button>
+            </div>
+          `;
+        });
+        rowsDiv.innerHTML = html;
+      }
+    }
+
+    async function sauvegarderModifCarburantSheet(rowNum, btn) {
+      const adherent = document.getElementById(`edit-carb-adh-${rowNum}`).value;
+      const litres = document.getElementById(`edit-carb-litres-${rowNum}`).value;
+      const indexCuve = document.getElementById(`edit-carb-index-${rowNum}`).value;
+      const obs = document.getElementById(`edit-carb-obs-${rowNum}`).value;
+
+      btn.disabled = true;
+      btn.innerText = "⏳ Enregistrement...";
+      try {
+        const res = await fetch(URL_API_CUMA, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "ModifierLigneSheetAdmin",
+            code: currentCodeConnecte,
+            materiel: "Carburant",
+            rowNum: rowNum,
+            adherent: adherent,
+            litres: litres,
+            indexCuve: indexCuve,
+            obs: obs
+          })
+        });
+        const result = await res.json();
+        if (result.status === "ok") {
+          try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
+          await rafraichirConfigEnArrierePlan();
+          afficherLignesSheetPourMateriel("Carburant");
+          alert("✅ Ligne mise à jour dans Google Sheets !");
+        } else {
+          alert("Erreur : " + (result.message || "Modification impossible."));
+        }
+      } catch (e) {
+        alert("Erreur de connexion.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "💾 Enregistrer la modification";
+      }
+    }
+
+    async function sauvegarderModifEnginSheet(nomMateriel, rowNum, btn) {
+      const actionLigne = document.getElementById(`edit-eng-act-${rowNum}`).value;
+      const adherent = document.getElementById(`edit-eng-adh-${rowNum}`).value;
+      const option = document.getElementById(`edit-eng-opt-${rowNum}`).value;
+      const compteurDebut = document.getElementById(`edit-eng-deb-${rowNum}`).value;
+      const compteurFin = document.getElementById(`edit-eng-fin-${rowNum}`).value;
+      const obs = document.getElementById(`edit-eng-obs-${rowNum}`).value;
+
+      btn.disabled = true;
+      btn.innerText = "⏳ Enregistrement...";
+      try {
+        const res = await fetch(URL_API_CUMA, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "ModifierLigneSheetAdmin",
+            code: currentCodeConnecte,
+            materiel: nomMateriel,
+            rowNum: rowNum,
+            actionLigne: actionLigne,
+            adherent: adherent,
+            option: option,
+            compteurDebut: compteurDebut,
+            compteurFin: compteurFin,
+            obs: obs
+          })
+        });
+        const result = await res.json();
+        if (result.status === "ok") {
+          try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
+          await rafraichirConfigEnArrierePlan();
+          afficherLignesSheetPourMateriel(nomMateriel);
+          alert("✅ Ligne mise à jour dans Google Sheets !");
+        } else {
+          alert("Erreur : " + (result.message || "Modification impossible."));
+        }
+      } catch (e) {
+        alert("Erreur de connexion.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "💾 Enregistrer la modification";
+      }
+    }
+
+    async function supprimerLigneSheetUI(nomMateriel, rowNum) {
+      if (!confirm(`Supprimer définitivement la ligne ${rowNum} de ${nomMateriel} dans Google Sheets ?`)) return;
+      try {
+        const res = await fetch(URL_API_CUMA, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "SupprimerLigneSheetAdmin",
+            code: currentCodeConnecte,
+            materiel: nomMateriel,
+            rowNum: rowNum
+          })
+        });
+        const result = await res.json();
+        if (result.status === "ok") {
+          try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
+          await rafraichirConfigEnArrierePlan();
+          afficherLignesSheetPourMateriel(nomMateriel);
+        } else {
+          alert("Erreur : " + (result.message || "Suppression impossible."));
+        }
+      } catch (e) {
+        alert("Erreur de connexion.");
+      }
+    }
     
     function retourAccueil() {
       currentCarnetEnginSelectionne = "";
@@ -3397,6 +3751,7 @@
       document.getElementById("gestion-view").style.display = "none";
       document.getElementById("carnet-view").style.display = "none";
       document.getElementById("mes-utilisations-view").style.display = "none";
+      document.getElementById("sheets-admin-view").style.display = "none";
       document.getElementById("home-view").style.display = "block";
 
       if (currentCodeConnecte && configData && configData.adherents[currentCodeConnecte]) {
